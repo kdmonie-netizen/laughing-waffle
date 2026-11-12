@@ -1,14 +1,34 @@
-# Handoff: GPS Conditions dashboard → finish Learn mode
+# Handoff: KJM GPS Conditions
 
-**Repo:** `kdmonie-netizen/laughing-waffle`
-**Branch:** `claude/gps-conditions-dashboard-c7d20v` (keep working here and push here)
-**Status (4 Nov 2026):** the dashboard and Learn mode are both done and pushed. Steps 1–8 in section 5 are finished; see "What was done" there for the choices made.
+**Repo:** `kdmonie-netizen/laughing-waffle`, branch `claude/gps-conditions-dashboard-c7d20v` (keep working here and push here). The owner's only GitHub repo; PR #1 there ("Redesign KJM Land Surveying…") is unrelated — leave it.
+**Dev tree on the owner's PC:** `C:\Users\kdmon\OneDrive\Desktop\New Apps\gps-conditions-dashboard` (a git clone; the master is GitHub).
+**Office app:** `Dropbox\Apps\KJM GPS Conditions\` on port 5560 (section 8).
 
-**Update (5 Nov 2026, version 1.4.0):** two RTK grades (FDOT network, own base + rover) with local weather, a Weather & RTK learning area, and 10 crew quizzes. Section 11 is the knowledge wrap-up for writing more quizzes.
+## Where it stands (12 Nov 2026)
 
-**Update (5 Nov 2026, version 1.3.0):** all 18 findings of the outside audit (`KJM_GPS_Conditions_AUDIT_2026-11-05.md`) were approved and fixed; see its fix log and section 10 below.
+- **LIVE: 1.4.0**, deployed to Dropbox 6 Nov 2026 09:22 CST from commit `0510337` on the owner's typed "Yes, ship 1.4.0". The dev tree, GitHub and the live copy were all on `0510337` on 12 Nov 17:32 CST. Before that: 1.2.0 (4 Nov 17:10), 1.1.0 (4 Nov 15:59). Every deploy is a line in the live `help\deploys.log`.
+- **Checked before going live:** 95 unit + 23 desktop tests; browser smoke test 42 checks × 2 scenarios; a live run on the owner's PC with real NOAA, NAVCEN, GSC, NWS and SPC data (every feed loaded except NASA DONKI, see below); the desktop icon moved that PC from 1.2.0 to 1.4.0 in 3 s.
+- **How to check what is live** (never trust a localhost answer alone; a PC can run an old server until its icon is clicked): read `APP_VERSION` in `Dropbox\Apps\KJM GPS Conditions\app\app.py` and `version` in `app\release.json`, and the last line of `help\deploys.log`. Then `http://127.0.0.1:5560/api/version` on a PC whose icon has been clicked should say the same.
+- **Before any change:** `git fetch` first. Cloud sessions push to this branch too (1.3.0 and 1.4.0 were pushed from the cloud on 5 Nov and were not deployed until a local session pulled them on 6 Nov).
+- **To ship:** commit, then `python -B desktop/package_to_dropbox.py` (dry run; must say remove 0), then `--go` only on the owner's typed go-ahead. Bump `APP_VERSION` in `desktop/app.py` and `version` in `package.json` together, last, for any change to app files. A docs-only change (help\) needs no bump. After a deploy, click the desktop icon once on this PC and check `/api/version`.
 
-Read `README.md` first for what the app does and how the grade works. This file only covers what a new session needs to continue.
+## Still open (all of them, in one place)
+
+1. **NASA DONKI** (CME list and modelled arrivals) answers 429 on the shared `DEMO_KEY`. The fix is a free personal key from https://api.nasa.gov in `nasaApiKey` in `public/js/config.js`, then a release. **The sign-up is the owner's**; never create the account.
+2. **Weather thresholds are engineering judgment** (section 11). Calibrate `WX` in `public/js/grading.js` after logging a few dozen jobs' check-shot residuals and fix behaviour against the hour's two grades.
+3. **FDOT FPRN station status** has no public feed; if FDOT publishes one, add a network-only cap for nearby stations being down (section 11).
+4. **GPS LAUNCH notices** are not applied: a newly launched satellite in checkout would count in PDOP until USABINIT (review verdict "uncertain", section 9).
+5. **GLONASS and BeiDou health** are not read: GLONASS IAC refuses automated requests (don't get around it) and BeiDou has no verified feed. The page says both are unchecked.
+6. **Quizzes on FDOT specifics** must wait until someone reads the live FPRN pages (section 11, "Never quiz on").
+7. The 1.3.0 audit's own `audit_tests/` folder lives on the office PC, not in this repo (section 10).
+
+## History in one line each
+
+- 4 Nov: Learn mode finished; NOAA's moved solar-wind and 45-day files fixed; packaged as the office app (1.1.0); satellite health, ionosphere, Dst, CORS, WAAS and a 20-finding independent review (1.2.0).
+- 5 Nov (cloud): 1.3.0, all 18 findings of the outside audit (`KJM_GPS_Conditions_AUDIT_2026-11-05.md`; section 10). 1.4.0, two RTK grades (FDOT network, own base + rover) with local weather, a Weather & RTK learning area and 10 crew quizzes (section 11).
+- 6 Nov: 1.4.0 pulled, checked live and deployed.
+
+Read `README.md` first for what the app does and how the grade works. Sections 1–7 below are the original Learn-mode handoff, kept for the record; sections 8–11 are the current reference.
 
 ---
 

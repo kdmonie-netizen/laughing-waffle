@@ -16,6 +16,7 @@ Layout written (APP PACKAGING PROTOCOL in Dropbox/Apps/_APP STANDARD):
     app/public/...                     public/...       (the dashboard)
     app/release.json                   written here: version, commit, size + sha256 per app file
     help/HANDOFF.md                    HANDOFF.md
+    help/RESUME-HERE.md                RESUME-HERE.md
     help/README (developer).md         README.md
     help/deploys.log                   one line appended per --go
 
@@ -77,6 +78,7 @@ def build_map():
         "app/app.py": DESKTOP / "app.py",
         "app/gps_conditions.ico": DESKTOP / "gps_conditions.ico",
         "help/HANDOFF.md": REPO / "HANDOFF.md",
+        "help/RESUME-HERE.md": REPO / "RESUME-HERE.md",
         "help/README (developer).md": REPO / "README.md",
     }
     pub = REPO / "public"
