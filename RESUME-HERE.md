@@ -4,7 +4,7 @@ Written 12 Nov 2026 17:35 CST. Read this, then `HANDOFF.md` ("Where it stands" a
 
 **What it is:** "Is today a good day to run GPS?" for KJM's RTK work. An A–F grade per hour and per day, twice over (FDOT network RTK, and the crew's own base + rover), from NOAA space weather, satellite health, satellite geometry and NWS local weather. Learn mode (on by default) explains every part in plain words; a Weather & RTK area and 10 crew quizzes teach the field side.
 
-**Live:** 1.4.0 since 6 Nov 2026 09:22 CST, `Dropbox\Apps\KJM GPS Conditions\`, port 5560, commit `0510337`. Re-check before saying so: `app\app.py` APP_VERSION, `app\release.json`, last line of `help\deploys.log`.
+**Live:** 1.4.0 since 6 Nov 2026 09:22 CST, `Dropbox\Apps\KJM GPS Conditions\`, port 5560. App code from commit `0510337`; later docs-only redeploys re-stamp `release.json` with their own commit (app files unchanged). Re-check before saying so: `app\app.py` APP_VERSION, `app\release.json`, last line of `help\deploys.log`.
 
 **Code:** this git repo (GitHub `kdmonie-netizen/laughing-waffle`, branch `claude/gps-conditions-dashboard-c7d20v`). On the owner's PC: `C:\Users\kdmon\OneDrive\Desktop\New Apps\gps-conditions-dashboard`. **`git fetch` first**: cloud sessions push here too.
 

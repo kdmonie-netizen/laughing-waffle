@@ -6,7 +6,7 @@
 
 ## Where it stands (12 Nov 2026)
 
-- **LIVE: 1.4.0**, deployed to Dropbox 6 Nov 2026 09:22 CST from commit `0510337` on the owner's typed "Yes, ship 1.4.0". The dev tree, GitHub and the live copy were all on `0510337` on 12 Nov 17:32 CST. Before that: 1.2.0 (4 Nov 17:10), 1.1.0 (4 Nov 15:59). Every deploy is a line in the live `help\deploys.log`.
+- **LIVE: 1.4.0**, deployed to Dropbox 6 Nov 2026 09:22 CST from commit `0510337` on the owner's typed "Yes, ship 1.4.0". The app code has not changed since. On 12 Nov 17:33 CST a docs-only redeploy (this handoff + RESUME-HERE.md into `help\`, no version bump) re-stamped the live `release.json` and `deploys.log` with the docs commit; so the live seal names a later commit than `0510337` while its app files are byte-identical to it. Before that: 1.2.0 (4 Nov 17:10), 1.1.0 (4 Nov 15:59). Every deploy is a line in the live `help\deploys.log`.
 - **Checked before going live:** 95 unit + 23 desktop tests; browser smoke test 42 checks × 2 scenarios; a live run on the owner's PC with real NOAA, NAVCEN, GSC, NWS and SPC data (every feed loaded except NASA DONKI, see below); the desktop icon moved that PC from 1.2.0 to 1.4.0 in 3 s.
 - **How to check what is live** (never trust a localhost answer alone; a PC can run an old server until its icon is clicked): read `APP_VERSION` in `Dropbox\Apps\KJM GPS Conditions\app\app.py` and `version` in `app\release.json`, and the last line of `help\deploys.log`. Then `http://127.0.0.1:5560/api/version` on a PC whose icon has been clicked should say the same.
 - **Before any change:** `git fetch` first. Cloud sessions push to this branch too (1.3.0 and 1.4.0 were pushed from the cloud on 5 Nov and were not deployed until a local session pulled them on 6 Nov).
